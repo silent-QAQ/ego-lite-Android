@@ -14,7 +14,8 @@
     "prepare": "node scripts/install-git-hooks.mjs",
     "style:check": "prettier --check \"src/**/*.{ts,mjs,js}\" \"scripts/**/*.{ts,mjs,js}\" package.json README.md",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && npm run check:skill-translation && npm run typecheck && node --test \"src/**/*.test.mjs\""
+    "test": "npm run build && npm run check:skill-translation && npm run typecheck && node --test \"src/**/*.test.mjs\"",
+    "build:android": "../../android/quietweb/gradlew.bat -p ../../android/quietweb :app:assembleDebug"
   },
   "engines": {
     "node": ">=22"
@@ -35,3 +36,4 @@
     "acorn": "^8.16.0"
   }
 }
+

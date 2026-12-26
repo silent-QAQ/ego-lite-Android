@@ -32,6 +32,10 @@
 
 ego (lite) 是一款能够让你和你的 AI Agent 并行工作的浏览器。你的 Agent 在自己的 Space 里执行多个浏览器任务的同时，你可以在属于自己的 Space 里自由地浏览网页，Agent 再也不会抢走你对浏览器的控制权。与此同时，网页自动化任务完成得更快，Token 消耗也更少。
 
+## Android 无头浏览器
+
+仓库新增 Android 原生 WebView 模块 [`android/quietweb`](android/quietweb)。安装 APK 后可处理 HTTP/HTTPS 链接，并向同机运行的 Agent 提供浏览器工具。构建命令为 `cd android/quietweb; .\\gradlew.bat :app:assembleDebug`。构建 `package/ego-browser` 后，在 Agent 脚本里使用 `androidBrowser.snapshot()`、`navigate(url)`、`fill(ref, value)`、`click(ref)`、`wait(ref)` 和 `text()`。
+
 像 browser-use、agent-browser 这类现有工具本质上是浏览器自动化桥接工具：它们需要另找一个浏览器来驱动，很难完整带过去浏览器数据，连接也不稳定，你和 Agent 最后还要抢浏览器当前的控制权。而 ego lite 从设计之初就是给你们两方共用的浏览器。无需额外配置，Agent 随时都能通过 `ego-browser` 拿到你真实的登录状态和标签页。
 
 ## 演示

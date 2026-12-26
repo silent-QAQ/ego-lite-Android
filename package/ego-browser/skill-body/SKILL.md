@@ -5,6 +5,10 @@ date: "2026-11-29"
 
 # ego-browser usage guide
 
+## Android
+
+安装 `android/quietweb` APK 后可用 `androidBrowser` 操作 WebView：`navigate(url)`、`snapshot()`、`text()`、`fill(ref,value)`、`click(ref)`、`wait(ref)`。页面变化后重新获取快照。接口默认是 `127.0.0.1:17321`，可设 `EGO_ANDROID_BROWSER_URL` 覆盖。
+
 ## Core concepts
 
 - **User goal**: one thing the user wants done, plus the follow-up requests that
@@ -605,3 +609,16 @@ new Page has appeared.
   debugging really needs these events, call
   `await page.cdp("egoAutomated.disable")` first, then
   `page.cdp("Runtime.enable")`.
+
+## Android QuietWeb
+
+在已安装并运行仓库内 `android/quietweb` APK 的 Android 环境中，可以通过 `androidBrowser` 操作原生 WebView：
+
+```js
+await androidBrowser.navigate("https://example.com");
+const page = await androidBrowser.snapshot();
+await androidBrowser.fill("e1", "关键词");
+await androidBrowser.click("e2");
+```
+
+支持 `snapshot()`、`text()`、`navigate(url)`、`fill(ref, value)`、`click(ref)` 和 `wait(ref)`。页面导航或 DOM 变化后重新调用 `snapshot()`。接口默认连接 `127.0.0.1:17321`，可用 `EGO_ANDROID_BROWSER_URL` 覆盖。

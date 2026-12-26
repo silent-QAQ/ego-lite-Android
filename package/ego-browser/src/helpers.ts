@@ -16,6 +16,7 @@ import * as observe from "./driver/observe.js";
 import * as waits from "./driver/waits.js";
 import * as files from "./driver/files.js";
 import { browserFetch, serverFetch } from "./http.js";
+import { androidBrowser } from "./android-browser.js";
 import {
   captureTaskSpaceUserBoundary,
   createTaskSpaceHandle,
@@ -773,6 +774,7 @@ export function helperContext(
     js,
     serverFetch,
     browserFetch,
+    androidBrowser,
     profiles,
     listTaskSpaces,
     switchTaskSpace,
